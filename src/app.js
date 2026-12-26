@@ -1,11 +1,17 @@
 const express = require('express');
 const { calculateRemainingStock } = require('./stock');
+const register = require('./metrics');
 
 const app = express();
 app.use(express.json());
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'UP', message: 'Inventory API is running' });
+});
+
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', register.contentType);
+  res.end(await register.metrics());
 });
 
 app.post('/stock', (req, res) => {

@@ -7,6 +7,7 @@ A simple Inventory API built with Node.js and Express (CSC418 DevOps for Cloud C
 | Method | Path      | Description                                                         |
 |--------|-----------|---------------------------------------------------------------------|
 | GET    | `/health` | Returns `{"status":"UP"}` when the application is running            |
+| GET    | `/metrics` | Prometheus metrics exposed with prom-client                        |
 | POST   | `/stock`  | Body `{"quantity": <int>, "sold": <int>}` returns remaining stock     |
 
 `POST /stock` returns **HTTP 400** when `quantity` or `sold` is not a non-negative integer, or when `sold` exceeds `quantity`.
